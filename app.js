@@ -16,7 +16,7 @@ function mostrarCursos(cursos) {
         html += "</div>";
     }
     contenedor.innerHTML = html;
-}
+};
 
 fetch("cursos.json")
   .then(respuesta => respuesta.json())
@@ -25,6 +25,16 @@ fetch("cursos.json")
     mostrarCursos(cursos)
     rellenarDesplegableFiltros(cursos, "categoria", filtroCategoria, "Todas las categorías");
     rellenarDesplegableFiltros(cursos, "nivel", filtroNivel, "Todos los niveles");
+    })
+    .catch(error => {
+        contenedor.innerHTML = "<p>Error al cargar los cursos.</p>";
+        console.error("Error al cargar los cursos:", error);
+    })
+    .then(respuesta => {
+        if(!respuesta.ok) {
+            throw new Error("El servidor respondió " + respuesta.status);
+        }
+        return respuesta.json();
     });
 
 buscador.addEventListener("input", aplicarFiltros);
@@ -46,15 +56,6 @@ function aplicarFiltros() {
         return;
     }
     mostrarCursos(filtrados);
-}
-
-function rellenarCategorias(cursos) {
-    const categorias = new Set(cursos.map(curso => curso.categoria));
-    let html = "<option value=''>Todas las categorías</option>";
-    for(const categoria of categorias) {
-        html += "<option value='" + categoria + "'>" + categoria + "</option>";
-    }
-    filtroCategoria.innerHTML = html;
 }
 
 function rellenarDesplegableFiltros(cursos, campo, desplegable, textoPredeterminado) {
