@@ -8,6 +8,7 @@ let todosLosCursos = [];
 let cursosActuales = [];
 const MAX_CURSOS = 10;
 let cantidadVisible = MAX_CURSOS;
+const PALABRAS_VACIAS = ["de", "la", "el", "los", "las", "un", "una", "unos", "unas", "y", "o", "en", "con", "para", "por", "a", "al"];
 
 fetch("cursos.json")
   .then(respuesta => {
@@ -59,18 +60,27 @@ function mostrarCursos(cursos) {
 };
 
 function aplicarFiltros() {
+    todosLosCursos.forEach(curso => curso.puntuacion = puntuar(curso, buscador.value)); // Calcula la puntuación de cada curso según el texto buscado
+    if(buscador.value.trim() === "" && filtroCategoria.value === "" && filtroNivel.value === "") {
+        cantidadVisible = MAX_CURSOS;
+        cursosActuales = todosLosCursos;
+        mostrarCursos(cursosActuales);
+        return;
+    }
     cantidadVisible = MAX_CURSOS; // Reinicia la cantidad visible al aplicar filtros
     const textoBuscado = buscador.value.toLowerCase();
     const categoria = filtroCategoria.value;
     const nivel = filtroNivel.value;
+    const nPalabras = obtenerPalabras(textoBuscado).length
     const filtrados = todosLosCursos.filter(curso => {
-        const coincideTexto = curso.nombre.toLowerCase().includes(textoBuscado) || curso.categoria.toLowerCase().includes(textoBuscado) || curso.descripcion.toLowerCase().includes(textoBuscado);
+        const coincideTexto = curso.puntuacion > 0 || nPalabras === 0;
         const coincideCategoria = curso.categoria === categoria || categoria === "";
         const coincideNivel = curso.nivel === nivel || nivel === "";
         return coincideTexto && coincideCategoria && coincideNivel;
     });
+    filtrados.sort((a, b) => b.puntuacion - a.puntuacion); // Ordena los cursos por puntuación de mayor a menor
     mostrarCursos(filtrados);
-}
+};
 
 function rellenarDesplegableFiltros(cursos, campo, desplegable, textoPredeterminado) {
     const campos = new Set(cursos.map(curso => curso[campo]));
@@ -80,4 +90,23 @@ function rellenarDesplegableFiltros(cursos, campo, desplegable, textoPredetermin
         html += "<option value='" + valor + "'>" + valor + "</option>";
     }
     desplegable.innerHTML = html;
-}
+};
+
+function obtenerPalabras(texto) { // devuelve un array de palabras en minúsculas, sin palabras vacías
+    return texto.toLowerCase().split(" ").filter(palabra => !PALABRAS_VACIAS.includes(palabra) && palabra !== "");
+};
+
+function puntuar(curso, textoBuscado) { // devuelve la cantidad de palabras que coinciden entre el curso y las palabras buscadas
+    const palabrasBuscadas = obtenerPalabras(textoBuscado);
+    return contarCoincidencias(curso.nombre, palabrasBuscadas) * 3 + contarCoincidencias(curso.categoria, palabrasBuscadas) * 2 + contarCoincidencias(curso.descripcion, palabrasBuscadas) * 1;
+    
+};
+
+function contarCoincidencias(texto, palabras) { // devuelve la cantidad de veces que las palabras buscadas aparecen en el curso
+    let contador = 0;
+    texto = texto.toLowerCase();
+    for(const palabra of palabras) {
+        if(texto.includes(palabra)) contador++;
+    }
+    return contador;
+};
