@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "nombre": "Instalador de gas categoría C",
+    "categoria": "Gas",
+    "nivel": "Inicial",
+    "descripcion": "Formación para obtener el carnet de instalador de gas y trabajar en instalaciones domésticas y comerciales de gas natural y GLP, desde la normativa hasta las pruebas de estanqueidad.",
+    "url": "https://ejemplo.com/instalador-gas-c"
+  },
+  {
+    "id": 2,
+    "nombre": "Instalador electricista en baja tensión",
+    "categoria": "Electricidad",
+    "nivel": "Inicial",
+    "descripcion": "Aprende a montar y mantener instalaciones eléctricas en viviendas, locales y pequeñas industrias, siguiendo el reglamento de baja tensión.",
+    "url": "https://ejemplo.com/electricista-baja-tension"
+  },
+  {
+    "id": 3,
+    "nombre": "Fontanería y saneamiento",
+    "categoria": "Fontanería",
+    "nivel": "Inicial",
+    "descripcion": "Curso práctico para instalar y reparar redes de agua fría y caliente, desagües y aparatos sanitarios en edificios residenciales.",
+    "url": "https://ejemplo.com/fontaneria-saneamiento"
+  },
+  {
+    "id": 4,
+    "nombre": "Instalador de climatización y aire acondicionado",
+    "categoria": "Climatización",
+    "nivel": "Intermedio",
+    "descripcion": "Instalación y mantenimiento de equipos de aire acondicionado y bombas de calor, con cálculo básico de cargas y puesta en marcha.",
+    "url": "https://ejemplo.com/climatizacion-aire-acondicionado"
+  },
+  {
+    "id": 5,
+    "nombre": "Manipulación de gases fluorados",
+    "categoria": "Climatización",
+    "nivel": "Intermedio",
+    "descripcion": "Certificación para trabajar con gases refrigerantes en equipos de frío y climatización, incluyendo recuperación, detección de fugas y manejo seguro.",
+    "url": "https://ejemplo.com/gases-fluorados"
+  },
+  {
+    "id": 6,
+    "nombre": "Instalaciones solares fotovoltaicas",
+    "categoria": "Energías renovables",
+    "nivel": "Intermedio",
+    "descripcion": "Diseño, montaje y puesta en marcha de instalaciones fotovoltaicas de autoconsumo en viviendas y pequeños negocios.",
+    "url": "https://ejemplo.com/solar-fotovoltaica"
+  },
+  {
+    "id": 7,
+    "nombre": "Instalador de placas solares térmicas",
+    "categoria": "Energías renovables",
+    "nivel": "Intermedio",
+    "descripcion": "Aprende a instalar sistemas de agua caliente sanitaria con energía solar térmica, desde la elección de captadores hasta el mantenimiento.",
+    "url": "https://ejemplo.com/solar-termica"
+  },
+  {
+    "id": 8,
+    "nombre": "Mantenimiento de calderas y calefacción",
+    "categoria": "Calefacción",
+    "nivel": "Intermedio",
+    "descripcion": "Revisión, mantenimiento y reparación de calderas de gas y sistemas de calefacción por radiadores o suelo radiante en viviendas.",
+    "url": "https://ejemplo.com/calderas-calefaccion"
+  },
+  {
+    "id": 9,
+    "nombre": "Instalaciones de protección contra incendios",
+    "categoria": "Seguridad",
+    "nivel": "Avanzado",
+    "descripcion": "Instalación y mantenimiento de extintores, detectores, rociadores y sistemas de alarma en edificios y locales de pública concurrencia.",
+    "url": "https://ejemplo.com/proteccion-incendios"
+  },
+  {
+    "id": 10,
+    "nombre": "Instalación de puntos de recarga para vehículo eléctrico",
+    "categoria": "Electricidad",
+    "nivel": "Avanzado",
+    "descripcion": "Montaje de cargadores de vehículo eléctrico en garajes y comunidades de vecinos, con la protección eléctrica y los trámites que exige.",
+    "url": "https://ejemplo.com/recarga-vehiculo-electrico"
+  }
+]
