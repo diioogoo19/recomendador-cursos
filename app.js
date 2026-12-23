@@ -146,7 +146,7 @@ function rellenarDesplegableFiltros(cursos, campo, desplegable, textoPredetermin
  * @returns {string[]}
  */
 function obtenerPalabras(texto) {
-    return texto.toLowerCase().split(" ").filter(palabra => !PALABRAS_VACIAS.includes(palabra) && palabra !== "");
+    return quitarAcentos(texto.toLowerCase()).split(" ").filter(palabra => !PALABRAS_VACIAS.includes(palabra) && palabra !== "");
 };
 
 /**
@@ -176,9 +176,14 @@ function puntuar(curso, textoBuscado) {
  */
 function contarCoincidencias(texto, palabras) {
     let contador = 0;
-    texto = texto.toLowerCase();
+    texto = quitarAcentos(texto.toLowerCase());
     for(const palabra of palabras) {
         if(texto.includes(palabra)) contador++;
     }
     return contador;
 };
+
+/** Devuelve el texto sin acentos ni tildes ("Instalación" → "Instalacion"). */
+function quitarAcentos(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
